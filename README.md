@@ -52,25 +52,26 @@ Full tokens & motion: [`docs/design.md`](docs/design.md). Per-screen walkthrough
 
 ```
 .
-├── README.md
-├── App.tsx                ← Expo entry
-├── app.json               ← Expo config (baseUrl /esp32-ev)
-├── package.json
-├── src/
-│   ├── screens/           ← Drive, Maps, Charge, Me and child screens
-│   ├── components/        ← ScooterHero, TabBar, DeviceFrame, …
-│   ├── lib/               ← geocode, routing, geo, chargers, esp32
-│   ├── store/             ← Redux (voltSlice, uiSlice)
-│   ├── navigation/
-│   └── theme/
-├── mock/                  ← in-browser vehicle simulation
-├── firmware/              ← ESP32 reference sketch
 ├── _expo/ · assets/ · index.html · metadata.json   ← prebuilt web build (GitHub Pages)
+├── demo/                  ← editable HTML and JSX design preview
 ├── images/screens/        ← rendered phone mockups
 └── docs/
     ├── design.md
     └── screens.md
 ```
+
+## Preview locally
+
+The Expo export was built for the `/esp32-ev/` path. From the repository root,
+serve the checkout at that path and open `http://127.0.0.1:8000/esp32-ev/`.
+
+```sh
+preview_root=$(mktemp -d)
+ln -s "$PWD" "$preview_root/esp32-ev"
+python3 -m http.server 8000 --bind 127.0.0.1 --directory "$preview_root"
+```
+
+The editable design preview is at `http://127.0.0.1:8000/esp32-ev/demo/`.
 
 ---
 
